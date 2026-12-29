@@ -1,0 +1,53 @@
+EDGE# show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp 198.51.100.2:22319 10.10.10.22:22319 203.0.113.80:22319 203.0.113.80:22319
+icmp 198.51.100.2:22575 10.10.10.22:22575 203.0.113.80:22575 203.0.113.80:22575
+icmp 198.51.100.2:22831 10.10.10.22:22831 203.0.113.80:22831 203.0.113.80:22831
+icmp 198.51.100.2:3887 10.10.20.21:3887   203.0.113.80:3887  203.0.113.80:3887
+icmp 198.51.100.2:4399 10.10.20.21:4399   203.0.113.80:4399  203.0.113.80:4399
+icmp 198.51.100.2:4655 10.10.20.21:4655   203.0.113.80:4655  203.0.113.80:4655
+icmp 198.51.100.2:21295 10.10.20.21:21295 203.0.113.80:21295 203.0.113.80:21295
+icmp 198.51.100.2:21551 10.10.20.21:21551 203.0.113.80:21551 203.0.113.80:21551
+icmp 198.51.100.2:22063 10.10.20.21:22063 203.0.113.80:22063 203.0.113.80:22063
+
+EDGE# show ip access-lists GUEST-IN
+Extended IP access list GUEST-IN
+    10 permit udp any any eq bootps
+    20 deny ip any 10.10.0.0 0.0.255.255 (8 matches)
+    30 permit ip 10.10.20.0 0.0.0.255 any (3 matches)
+
+EDGE# show ip nat statistics
+Total active translations: 9 (0 static, 9 dynamic; 9 extended)
+Outside interfaces:
+  FastEthernet0/1
+Inside interfaces: 
+  FastEthernet0/0.10, FastEthernet0/0.20, FastEthernet0/0.30
+Hits: 17  Misses: 0
+CEF Translated packets: 14, CEF Punted packets: 0
+Expired translations: 0
+Dynamic mappings:
+-- Inside Source
+[Id: 1] access-list NAT-USERS interface FastEthernet0/1 refcount 9
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+
+ISP# debug ip icmp   (while STAFF-1 pings 203.0.113.80)
+*Mar  1 00:02:27.347: ICMP: echo reply sent, src 203.0.113.80, dst 198.51.100.2
+*Mar  1 00:02:28.183: ICMP: echo reply sent, src 203.0.113.80, dst 198.51.100.2
+
+ISP# ping 198.51.100.2 repeat 3
+Type escape sequence to abort.
+Sending 3, 100-byte ICMP Echos to 198.51.100.2, timeout is 2 seconds:
+U.U
+Success rate is 0 percent (0/3)
+
+ISP# ping 10.10.10.21 repeat 3
+Type escape sequence to abort.
+Sending 3, 100-byte ICMP Echos to 10.10.10.21, timeout is 2 seconds:
+...
+Success rate is 0 percent (0/3)
+
+EDGE# show ip access-lists INTERNET-IN
+Extended IP access list INTERNET-IN
+    10 deny ip any any (5 matches)

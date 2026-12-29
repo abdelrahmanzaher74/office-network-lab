@@ -1,0 +1,21 @@
+EDGE# show ip ssh
+SSH Enabled - version 2.0
+Authentication timeout: 120 secs; Authentication retries: 3
+
+SW1# telnet 10.10.99.1
+Trying 10.10.99.1 ... 
+% Connection refused by remote host
+
+SW1# ssh -v 2 -l admin 10.10.99.1
+Password:
+EDGE#show users
+    Line       User       Host(s)              Idle       Location
+   0 con 0                idle                 00:00:06   
+* 98 vty 0     admin      idle                 00:00:00 10.10.99.2
+
+  Interface    User               Mode         Idle     Peer Address
+
+EDGE#
+
+ISP# ssh -v 2 -l admin 198.51.100.2     (from the Internet side)
+% Destination unreachable; gateway or host down

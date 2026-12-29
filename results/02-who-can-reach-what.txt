@@ -1,0 +1,26 @@
+STAFF-1> ping 10.10.30.10 -c 3
+84 bytes from 10.10.30.10 icmp_seq=1 ttl=63 time=217.327 ms
+84 bytes from 10.10.30.10 icmp_seq=2 ttl=63 time=31.684 ms
+84 bytes from 10.10.30.10 icmp_seq=3 ttl=63 time=32.639 ms
+
+STAFF-1> ping 203.0.113.80 -c 3
+84 bytes from 203.0.113.80 icmp_seq=1 ttl=254 time=138.007 ms
+84 bytes from 203.0.113.80 icmp_seq=2 ttl=254 time=122.215 ms
+84 bytes from 203.0.113.80 icmp_seq=3 ttl=254 time=125.099 ms
+
+GUEST-1> ping 203.0.113.80 -c 3
+84 bytes from 203.0.113.80 icmp_seq=1 ttl=254 time=246.297 ms
+84 bytes from 203.0.113.80 icmp_seq=2 ttl=254 time=138.774 ms
+84 bytes from 203.0.113.80 icmp_seq=3 ttl=254 time=76.693 ms
+
+GUEST-1> ping 10.10.10.1 -c 2
+*10.10.20.1 icmp_seq=1 ttl=255 time=77.010 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.10.20.1 icmp_seq=2 ttl=255 time=60.048 ms (ICMP type:3, code:13, Communication administratively prohibited)
+
+GUEST-1> ping 10.10.30.10 -c 2
+*10.10.20.1 icmp_seq=1 ttl=255 time=62.297 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.10.20.1 icmp_seq=2 ttl=255 time=78.191 ms (ICMP type:3, code:13, Communication administratively prohibited)
+
+SERVER> ping 203.0.113.80 -c 2
+203.0.113.80 icmp_seq=1 timeout
+203.0.113.80 icmp_seq=2 timeout
