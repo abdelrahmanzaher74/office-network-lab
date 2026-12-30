@@ -6,6 +6,8 @@ A small office with staff, guests and servers on one switch. Each group has its 
 
 This is a lab. It runs in GNS3 on real Cisco IOS, not in a company network.
 
+**No GNS3 or Cisco image?** You can still follow the whole lab: the device settings are in [`configs/`](configs), and the output of every test is in [`results/`](results).
+
 ## What it does
 
 - **Four VLANs:** staff, guests, servers and management share one switch but are separate networks
